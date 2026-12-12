@@ -1,0 +1,126 @@
+name: Release (signierte APK)
+
+# Erstellt eine installierbare, signierte APK und eine GitHub-Release-Seite.
+# Start: Tag „v4.0“ (bzw. vX.Y) pushen – oder manuell unter Actions → „Release“ → „Run workflow“.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Android SDK 37
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/android-sdk}}"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          curl -fL --retry 3 -o /tmp/cmdline-tools.zip \
+            "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
+          unzip -q /tmp/cmdline-tools.zip -d /tmp/android-tools
+          rm -rf "$SDK_ROOT/cmdline-tools/latest"
+          mv /tmp/android-tools/cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0"
+
+      - name: Version lesen
+        id: ver
+        shell: bash
+        run: |
+          set -euo pipefail
+          NAME=$(grep -E '^\s*versionName\s*=' app/build.gradle.kts | head -n1 | sed -E 's/.*"(.*)".*/\1/')
+          CODE=$(grep -E '^\s*versionCode\s*=' app/build.gradle.kts | head -n1 | sed -E 's/[^0-9]//g')
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "tag=v$NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Tests und Release-Build
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest assembleRelease --no-daemon
+          ls -la app/build/outputs/apk/release/
+
+      - name: APK signieren
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ZANA_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ZANA_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ZANA_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ZANA_KEY_PASSWORD }}
+          APK_NAME: ZanaServerMonitor-v${{ steps.ver.outputs.name }}.apk
+        run: |
+          set -euo pipefail
+          umask 077
+          for value in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            test -n "${!value}" || { echo "::error::Signatur-Secret $value fehlt (Settings → Secrets → Actions)"; exit 1; }
+          done
+          mkdir -p "$RUNNER_TEMP/sign"
+          KEYSTORE="$RUNNER_TEMP/sign/signing.keystore"
+          trap 'rm -f "$KEYSTORE"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          TOOLS="$ANDROID_HOME/build-tools/37.0.0"
+          INPUT=$(ls app/build/outputs/apk/release/*.apk | head -n1)
+          "$TOOLS/zipalign" -f -p 4 "$INPUT" "$RUNNER_TEMP/sign/aligned.apk"
+          "$TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out "$APK_NAME" "$RUNNER_TEMP/sign/aligned.apk"
+          "$TOOLS/apksigner" verify "$APK_NAME"
+          # Gleicher Schlüssel wie bisher, damit Updates über alte Installationen klappen.
+          ACTUAL=$("$TOOLS/apksigner" verify --print-certs "$APK_NAME" 2>/dev/null | grep -i 'certificate SHA-256 digest:' | head -n1 \
+            | sed 's/.*digest:[[:space:]]*//' | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]:')
+          test "$ACTUAL" = "f280594bf287d157280636c9959c7e9bb149b21c7a01fdec75e534efdf779d37" || { echo "::error::Falscher Signaturschlüssel"; exit 1; }
+          sha256sum "$APK_NAME" > "$APK_NAME.sha256"
+
+      - name: APK als Artefakt
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZanaServerMonitor-v${{ steps.ver.outputs.name }}
+          path: ZanaServerMonitor-v*.apk*
+          retention-days: 90
+
+      - name: GitHub-Release anlegen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          NAME: ${{ steps.ver.outputs.name }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          ## Installieren / Install / دامەزراندن
+
+          **Deutsch:** Datei `ZanaServerMonitor-v…apk` unten herunterladen (oder per E-Mail weiterleiten) → auf dem Handy antippen → „Apps aus dieser Quelle zulassen“ → Installieren. Bei „Play Protect“: Details → Trotzdem installieren. Update: einfach über die alte Version installieren, Einstellungen bleiben.
+
+          **English:** Download `ZanaServerMonitor-v…apk` below (or forward it by e-mail) → tap it on the phone → "Allow from this source" → Install. If "Play Protect" appears: Details → Install anyway. Update: install over the old version, settings are kept.
+
+          **کوردی:** فایلی `ZanaServerMonitor-v…apk` لە خوارەوە دابگرە (یان بە ئیمەیڵ بینێرە) ← لەسەر مۆبایلەکە دەستی لێ بدە ← «ڕێگەدان بەم سەرچاوەیە» ← دامەزراندن. ئەگەر «Play Protect» دەرکەوت: وردەکاری ← هەر دابمەزرێنە. نوێکردنەوە: بە سەر وەشانە کۆنەکەدا دایبمەزرێنە، ڕێکخستنەکان دەمێننەوە.
+
+          Android 7.0+ · signiert / signed / واژۆکراو
+          NOTES
+          sed -i 's/^          //' notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" ZanaServerMonitor-v*.apk ZanaServerMonitor-v*.apk.sha256 --clobber
+          else
+            gh release create "$TAG" ZanaServerMonitor-v*.apk ZanaServerMonitor-v*.apk.sha256 \
+              --title "Zana Server Monitor $NAME" --notes-file notes.md --target "$GITHUB_SHA"
+          fi

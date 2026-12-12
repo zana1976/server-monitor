@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zana Server Monitor</string>
+    <string name="checking_connection">● پەیوەندی دەپشکنرێت</string>
+    <string name="no_data">هێشتا هیچ زانیارییەک نییە</string>
+    <string name="language_settings_hint">زمان هەڵبژێرە</string>
+    <string name="language_content_description">زمانی ئەپ هەڵبژێرە</string>
+    <string name="placeholder_percent">-- %</string>
+    <string name="placeholder_temperature">-- °C</string>
+    <string name="placeholder_ram_detail">-- / -- GiB</string>
+    <string name="sm_title">چاودێریی سێرڤەر</string>
+    <string name="sm_internet">ئینتەرنێت</string>
+    <string name="sm_local">ناوخۆیی</string>
+    <string name="sm_cpu">CPU</string>
+    <string name="sm_ram">RAM</string>
+    <string name="sm_websites">ماڵپەڕەکان</string>
+    <string name="sm_websites_hint">دۆخ و وردەکاری لە چاودێری</string>
+    <string name="sm_monitor">چاودێری</string>
+    <string name="sm_visitors">ئاماری سەردانکەران</string>
+    <string name="sm_language">زمان</string>
+    <string name="sm_maintenance">چاکسازی</string>
+    <string name="sm_setup">دامەزراندنی سەرەتایی</string>
+    <string name="sm_recovery">گەڕاندنەوە</string>
+    <string name="sm_refresh">ئێستا نوێ بکەرەوە</string>
+    <string name="sm_info">زانیاری و ڕێنمایی</string>
+</resources>

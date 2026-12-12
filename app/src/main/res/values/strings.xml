@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zana Server Monitor</string>
+    <string name="checking_connection">● VERBINDUNG WIRD GEPRÜFT</string>
+    <string name="no_data">Noch keine Daten</string>
+    <string name="language_settings_hint">Sprache auswählen</string>
+    <string name="language_content_description">App-Sprache auswählen</string>
+    <string name="placeholder_percent">-- %</string>
+    <string name="placeholder_temperature">-- °C</string>
+    <string name="placeholder_ram_detail">-- / -- GiB</string>
+    <string name="sm_title">SERVER MONITOR</string>
+    <string name="sm_internet">Internet</string>
+    <string name="sm_local">Lokal</string>
+    <string name="sm_cpu">CPU</string>
+    <string name="sm_ram">RAM</string>
+    <string name="sm_websites">Webseiten</string>
+    <string name="sm_websites_hint">Status und Details im Monitor</string>
+    <string name="sm_monitor">Monitor</string>
+    <string name="sm_visitors">Besucherstatistik</string>
+    <string name="sm_language">Sprache</string>
+    <string name="sm_maintenance">Wartung</string>
+    <string name="sm_setup">Ersteinrichtung</string>
+    <string name="sm_recovery">Wiederherstellung</string>
+    <string name="sm_refresh">Jetzt aktualisieren</string>
+    <string name="sm_info">Info &amp; Anleitung</string>
+</resources>

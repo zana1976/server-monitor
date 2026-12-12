@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--SERVER_MONITOR_DESIGN_V3: Startseite nach Designentwurf (Kacheln mit Icons, Status-Pille).-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#0F1B28" android:fillViewport="true" android:scrollbars="none" android:clipToPadding="false">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="11dp" android:paddingEnd="11dp" android:paddingTop="12dp" android:paddingBottom="24dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/sm_title" android:textSize="22sp" android:textColor="#EAF3FF" android:gravity="center" android:textStyle="bold" android:letterSpacing="0.06" android:paddingTop="10dp" android:paddingBottom="14dp" android:fontFamily="sans-serif" />
+    <TextView android:id="@+id/txtServerStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="9dp" android:paddingBottom="9dp" android:text="@string/checking_connection" android:textColor="#FFC107" android:textSize="16sp" android:textStyle="bold" android:gravity="center" android:fontFamily="sans-serif" />
+    <TextView android:id="@+id/txtUpdated" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" android:gravity="center" android:text="@string/no_data" android:textColor="#8FA3B8" android:textSize="13sp" android:fontFamily="sans-serif" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="2dp">
+      <LinearLayout android:id="@+id/smInternet" android:layout_width="0dp" android:layout_height="128dp" android:layout_weight="1" android:layout_margin="5dp" android:orientation="vertical" android:gravity="center" android:padding="12dp" android:background="@drawable/sm_card" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/ic_sm_globe" android:tint="#3FD3F0" android:importantForAccessibility="no" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/sm_internet" android:textColor="#EAF3FF" android:textSize="17sp" android:fontFamily="sans-serif" />
+        <TextView android:id="@+id/txtInternetState" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="" android:textColor="#8FA3B8" android:textSize="13sp" android:fontFamily="sans-serif" />
+      </LinearLayout>
+      <LinearLayout android:id="@+id/smLocal" android:layout_width="0dp" android:layout_height="128dp" android:layout_weight="1" android:layout_margin="5dp" android:orientation="vertical" android:gravity="center" android:padding="12dp" android:background="@drawable/sm_card" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/ic_sm_network" android:tint="#3FD3F0" android:importantForAccessibility="no" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/sm_local" android:textColor="#EAF3FF" android:textSize="17sp" android:fontFamily="sans-serif" />
+        <TextView android:id="@+id/txtLocalState" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="" android:textColor="#8FA3B8" android:textSize="13sp" android:fontFamily="sans-serif" />
+      </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="2dp">
+      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="5dp" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sm_card">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+          <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_sm_cpu" android:tint="#3FD3F0" android:importantForAccessibility="no" />
+          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/sm_cpu" android:textColor="#C9D6E3" android:textSize="14sp" android:fontFamily="sans-serif" />
+        </LinearLayout>
+        <TextView android:id="@+id/txtCpu" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/placeholder_percent" android:textColor="#FFFFFF" android:textSize="26sp" android:textStyle="bold" android:maxLines="1" android:fontFamily="sans-serif" />
+        <ProgressBar android:id="@+id/barCpu" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="10dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/sm_progress" android:progressTint="#3FD3F0" />
+        <TextView android:id="@+id/txtTemp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/placeholder_temperature" android:textColor="#8FA3B8" android:textSize="12sp" android:maxLines="2" android:fontFamily="sans-serif" />
+      </LinearLayout>
+      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="5dp" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sm_card">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+          <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_sm_ram" android:tint="#A78BFA" android:importantForAccessibility="no" />
+          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/sm_ram" android:textColor="#C9D6E3" android:textSize="14sp" android:fontFamily="sans-serif" />
+        </LinearLayout>
+        <TextView android:id="@+id/txtRam" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/placeholder_percent" android:textColor="#FFFFFF" android:textSize="26sp" android:textStyle="bold" android:maxLines="1" android:fontFamily="sans-serif" />
+        <ProgressBar android:id="@+id/barRam" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="10dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/sm_progress" android:progressTint="#A78BFA" />
+        <TextView android:id="@+id/txtRamDetail" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/placeholder_ram_detail" android:textColor="#8FA3B8" android:textSize="12sp" android:maxLines="2" android:fontFamily="sans-serif" />
+      </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="5dp" android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp" android:background="@drawable/sm_card" android:id="@+id/smWebsites" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+      <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_sm_globe" android:tint="#3FD3F0" android:importantForAccessibility="no" />
+      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/sm_websites" android:textSize="16sp" android:textColor="#EAF3FF" android:fontFamily="sans-serif" />
+        <TextView android:id="@+id/txtWebsitesState" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/sm_websites_hint" android:textSize="13sp" android:textColor="#8FA3B8" android:fontFamily="sans-serif" />
+      </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="2dp">
+      <LinearLayout android:id="@+id/smMonitor" android:layout_width="0dp" android:layout_height="108dp" android:layout_weight="1" android:layout_margin="5dp" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sm_card_active" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_sm_chart" android:tint="#3FD3F0" android:importantForAccessibility="no" />
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+          <TextView android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:gravity="center_vertical" android:hyphenationFrequency="normal" android:breakStrategy="balanced" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="11sp" app:autoSizeMaxTextSize="16sp" app:autoSizeStepGranularity="1sp" android:text="@string/sm_monitor" android:textColor="#3FD3F0" android:textSize="16sp" android:maxLines="2" android:fontFamily="sans-serif" />
+          <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_sm_chevron" android:tint="#8FA3B8" android:importantForAccessibility="no" />
+        </LinearLayout>
+      </LinearLayout>
+      <LinearLayout android:id="@+id/smVisitors" android:layout_width="0dp" android:layout_height="108dp" android:layout_weight="1" android:layout_margin="5dp" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sm_card" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_sm_visitors" android:tint="#FFFFFF" android:importantForAccessibility="no" />
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+          <TextView android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:gravity="center_vertical" android:hyphenationFrequency="normal" android:breakStrategy="balanced" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="11sp" app:autoSizeMaxTextSize="16sp" app:autoSizeStepGranularity="1sp" android:text="@string/sm_visitors" android:textColor="#EAF3FF" android:textSize="16sp" android:maxLines="2" android:fontFamily="sans-serif" />
+          <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_sm_chevron" android:tint="#8FA3B8" android:importantForAccessibility="no" />
+        </LinearLayout>
+      </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="2dp">
+      <LinearLayout android:id="@+id/smLanguage" android:layout_width="0dp" android:layout_height="108dp" android:layout_weight="1" android:layout_margin="5dp" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sm_card" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_sm_globe" android:tint="#FFFFFF" android:importantForAccessibility="no" />
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+          <TextView android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:gravity="center_vertical" android:hyphenationFrequency="normal" android:breakStrategy="balanced" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="11sp" app:autoSizeMaxTextSize="16sp" app:autoSizeStepGranularity="1sp" android:text="@string/sm_language" android:textColor="#EAF3FF" android:textSize="16sp" android:maxLines="2" android:fontFamily="sans-serif" />
+          <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_sm_chevron" android:tint="#8FA3B8" android:importantForAccessibility="no" />
+        </LinearLayout>
+      </LinearLayout>
+      <LinearLayout android:id="@+id/smMaintenance" android:layout_width="0dp" android:layout_height="108dp" android:layout_weight="1" android:layout_margin="5dp" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sm_card" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_sm_wrench" android:tint="#FFFFFF" android:importantForAccessibility="no" />
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+          <TextView android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:gravity="center_vertical" android:hyphenationFrequency="normal" android:breakStrategy="balanced" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="11sp" app:autoSizeMaxTextSize="16sp" app:autoSizeStepGranularity="1sp" android:text="@string/sm_maintenance" android:textColor="#EAF3FF" android:textSize="16sp" android:maxLines="2" android:fontFamily="sans-serif" />
+          <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_sm_chevron" android:tint="#8FA3B8" android:importantForAccessibility="no" />
+        </LinearLayout>
+      </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="2dp">
+      <LinearLayout android:id="@+id/smSetup" android:layout_width="0dp" android:layout_height="108dp" android:layout_weight="1" android:layout_margin="5dp" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sm_card" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_sm_settings" android:tint="#FFFFFF" android:importantForAccessibility="no" />
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+          <TextView android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:gravity="center_vertical" android:hyphenationFrequency="normal" android:breakStrategy="balanced" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="11sp" app:autoSizeMaxTextSize="16sp" app:autoSizeStepGranularity="1sp" android:text="@string/sm_setup" android:textColor="#EAF3FF" android:textSize="16sp" android:maxLines="2" android:fontFamily="sans-serif" />
+          <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_sm_chevron" android:tint="#8FA3B8" android:importantForAccessibility="no" />
+        </LinearLayout>
+      </LinearLayout>
+      <LinearLayout android:id="@+id/smRecovery" android:layout_width="0dp" android:layout_height="108dp" android:layout_weight="1" android:layout_margin="5dp" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sm_card" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_sm_refresh" android:tint="#FFFFFF" android:importantForAccessibility="no" />
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+          <TextView android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:gravity="center_vertical" android:hyphenationFrequency="normal" android:breakStrategy="balanced" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="11sp" app:autoSizeMaxTextSize="16sp" app:autoSizeStepGranularity="1sp" android:text="@string/sm_recovery" android:textColor="#EAF3FF" android:textSize="16sp" android:maxLines="2" android:fontFamily="sans-serif" />
+          <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_sm_chevron" android:tint="#8FA3B8" android:importantForAccessibility="no" />
+        </LinearLayout>
+      </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="2dp">
+      <LinearLayout android:id="@+id/smInfo" android:layout_width="0dp" android:layout_height="108dp" android:layout_weight="1" android:layout_margin="5dp" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sm_card" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_sm_info" android:tint="#FFFFFF" android:importantForAccessibility="no" />
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+          <TextView android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:gravity="center_vertical" android:hyphenationFrequency="normal" android:breakStrategy="balanced" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="11sp" app:autoSizeMaxTextSize="16sp" app:autoSizeStepGranularity="1sp" android:text="@string/sm_info" android:textColor="#EAF3FF" android:textSize="16sp" android:maxLines="2" android:fontFamily="sans-serif" />
+          <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_sm_chevron" android:tint="#8FA3B8" android:importantForAccessibility="no" />
+        </LinearLayout>
+      </LinearLayout>
+      <LinearLayout android:id="@+id/smRefresh" android:layout_width="0dp" android:layout_height="108dp" android:layout_weight="1" android:layout_margin="5dp" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sm_card" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+        <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_sm_download" android:tint="#FFFFFF" android:importantForAccessibility="no" />
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+          <TextView android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:gravity="center_vertical" android:hyphenationFrequency="normal" android:breakStrategy="balanced" app:autoSizeTextType="uniform" app:autoSizeMinTextSize="11sp" app:autoSizeMaxTextSize="16sp" app:autoSizeStepGranularity="1sp" android:text="@string/sm_refresh" android:textColor="#EAF3FF" android:textSize="16sp" android:maxLines="2" android:fontFamily="sans-serif" />
+          <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_sm_chevron" android:tint="#8FA3B8" android:importantForAccessibility="no" />
+        </LinearLayout>
+      </LinearLayout>
+    </LinearLayout>
+    <View android:id="@+id/smBottomSpacer" android:layout_width="match_parent" android:layout_height="40dp" />
+    <LinearLayout android:id="@+id/smLanguagePanel" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="#17212B" android:orientation="vertical" android:padding="16dp">
+        <TextView android:id="@+id/txtLanguageTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/language_settings_hint" android:textColor="#8D9BA8" android:textSize="14sp" android:fontFamily="sans-serif" android:includeFontPadding="true" />
+        <Spinner android:id="@+id/spinnerAppLanguage" android:layout_width="match_parent" android:layout_height="48dp" android:contentDescription="@string/language_content_description" />
+      </LinearLayout>
+    </LinearLayout>
+  </LinearLayout>
+</ScrollView>

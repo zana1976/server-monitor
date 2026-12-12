@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Tailscale gezielt sichtbar machen.
+        QUERY_ALL_PACKAGES wird bewusst nicht verwendet.
+    -->
+    <queries>
+
+        <package
+            android:name="com.tailscale.ipn" />
+
+        <package
+            android:name="com.android.vending" />
+
+        <!-- ZANA_REMOTE_ACCESS_V1: prüfen, ob die passende Handy-App installiert ist -->
+        <package android:name="com.zerotier.one" />
+        <package android:name="io.netbird.client" />
+        <package android:name="com.wireguard.android" />
+
+    </queries>
+
+    <!--
+        Allgemeiner Netzwerkzugriff.
+    -->
+    <uses-permission
+        android:name="android.permission.INTERNET" />
+
+    <!-- Hat das Handy Netz? Verhindert „Server offline“-Fehlalarme ohne Internet. -->
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!--
+        Android 17 / API 37:
+
+        Zana Server Recovery benötigt direkten Zugriff
+        auf Geräte im lokalen Netzwerk.
+
+        Dies betrifft insbesondere:
+        - TCP Port 22 / SSH
+        - TCP Port 8765 / Zana API
+        - Scan von 192.168.x.x / 10.x.x.x / 172.16-31.x.x
+
+        Die Berechtigung muss zusätzlich zur Manifest-
+        Deklaration zur Laufzeit bestätigt werden.
+    -->
+    <uses-permission
+        android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <!--
+        Benachrichtigungen ab Android 13.
+    -->
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+        Ersteinrichtung: Nutzer kann die App von der Akku-Optimierung ausnehmen,
+        damit die Prüfung alle 15 Minuten nicht gestoppt wird.
+    -->
+    <uses-permission
+        android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <application
+        android:name=".ZanaMonitorApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ZanaServerMonitor"
+        android:usesCleartextTraffic="true">
+
+        <!--
+            Server-Wiederherstellung.
+
+            Phase 1:
+            - read-only Netzwerkprüfung
+            - SSH-Port prüfen
+            - Zana API prüfen
+            - keine Serveränderungen
+        -->
+        <!-- ZANA_INTERNET_SETUP_V1: Assistent hinter der Internet-Kachel -->
+        <activity
+            android:name=".ServerSetupActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ServerRecoveryActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!--
+            Tailscale / Handywechsel / Werksreset.
+        -->
+        <activity
+            android:name=".FirstSetupActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- ZANA_MONITOR_SCREEN_V1: Monitor mit Benachrichtigungen (ersetzt Warneinstellungen) -->
+        <activity
+            android:name=".InfoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".VisitorStatsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MonitorActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!--
+            Hauptdashboard.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+
+                <action
+                    android:name="android.intent.action.MAIN" />
+
+                <category
+                    android:name="android.intent.category.LAUNCHER" />
+
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>

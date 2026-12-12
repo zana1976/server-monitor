@@ -1,0 +1,83 @@
+name: Zana Server Monitor APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+
+      - name: Install Android Command Line Tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/android-sdk}}"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          curl -fL --retry 3 -o /tmp/cmdline-tools.zip \
+            "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
+          unzip -q /tmp/cmdline-tools.zip -d /tmp/android-tools
+          mv /tmp/android-tools/cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --version
+
+      - name: Diagnose Android SDK 37
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "=== SDKMANAGER VERSION ==="
+          sdkmanager --version
+          echo "=== ANDROID HOME ==="
+          echo "$ANDROID_HOME"
+          echo "=== VERFUEGBARE PLATTFORMEN ==="
+          sdkmanager --list --channel=0 > /tmp/zana-sdk-list.txt
+          grep -E 'platforms;android-|build-tools;' /tmp/zana-sdk-list.txt | tail -n 50 || true
+          echo "=== ANDROID 37 ==="
+          if grep -Fq 'platforms;android-37' /tmp/zana-sdk-list.txt; then
+            echo "ANDROID_37_FOUND"
+          else
+            echo "ANDROID_37_NOT_FOUND"
+          fi
+      - name: Install Android SDK 37
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses || test "${PIPESTATUS[1]}" -eq 0
+          sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
+          test -f "$ANDROID_HOME/platforms/android-37.0/android.jar"
+
+      - name: Gradle permissions
+        run: chmod +x gradlew
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZanaServerMonitor-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
