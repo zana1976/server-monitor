@@ -38,6 +38,10 @@ sshj, Bouncy Castle, AndroidX WorkManager (jeweils eigene Lizenzen, siehe
 `gradle/libs.versions.toml`). Die Schriftdateien `server_monitor_roboto_*.ttf` sind
 Roboto (Apache License 2.0).
 
+## Anleitung für den Heimserver
+
+Allgemeine Anleitung zum Fehlerfinden, Sichern und Warten: [docs/heimserver](docs/heimserver/README.md).
+
 ## Lizenz
 
 MIT, siehe [LICENSE](LICENSE).
